@@ -1,0 +1,393 @@
+.diary-header {
+    /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    /* color: #310765; */
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+body {
+    background-color: #e4d6f5;
+}
+
+/* NAVIGATION BAR
+----------------------------------------------------------------------------------------------------*/
+.navbar {
+    background: transparent !important;
+    padding: 1.25rem 0;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
+    padding: 0.75rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-primary) !important;
+}
+
+.navbar-brand img {
+    margin-right: 0.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-secondary) !important;
+    padding: 0.5rem 1rem !important;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary) !important;
+}
+
+.navbar .dropdown-menu {
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    padding: 0.5rem 0;
+}
+
+.navbar .dropdown-item {
+    padding: 0.75rem 1.25rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.navbar .dropdown-item:hover {
+    background-color: var(--background-light);
+    color: var(--primary);
+}
+
+/* Journal Entries */
+/* .row {
+    width: 80%;
+    gap: 20px;
+} */
+
+.container {
+    margin: auto;
+}
+
+.card-body {
+    margin: 5px 20px;
+}
+
+.mb-2 {
+    margin-bottom: .8rem !important;
+}
+
+.mb-1 {
+    margin-bottom: .7rem!important;
+}
+
+.journal-row {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.col-lg-4 {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 15px;
+    margin-left: 0;
+    padding: 15px;
+    padding-left: 0;
+    width: 30%;
+}
+
+.col-lg-8 {
+    width: 60%;
+    border: 2px solid #bbb;
+    box-shadow: transform 0.2s, box-shadow 0.2s;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 15px;
+    margin-bottom: 100px;
+}
+
+.btn-primary, .bg-primary {
+    background-color: #6c36a4 !important;
+}
+
+.bg-primary {
+    padding: 12px;
+    font-size: 1em;
+}
+
+.modal-content {
+    padding: 15px;
+    margin-top: 100px;
+    background-color: #f1d4f9;
+}
+
+.stats-card {
+    display: flex;
+    flex-direction: column;
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.mood-badge {
+    font-size: 1rem;
+    padding: 10px 12px;
+}
+
+/* ✅ Positive moods */
+.mood-happy { 
+    background-color: #2f9158;
+    color: #fff;
+}
+
+.mood-excited { 
+    background-color: #edba23;
+    color: #000; 
+}
+
+.mood-loved {
+    background-color: #e891a1;
+    color: #fff;
+}
+
+.mood-relaxed {
+    background-color: #7ac6d9;
+    color: #fff;
+}
+
+/* ✅ Neutral moods */
+.mood-neutral { 
+    background-color: #95b3b8;
+    color: #fff;
+}
+
+.mood-tired {
+    background-color: #113666;
+    color: #fff;
+}
+
+/* ✅ Negative moods */
+.mood-sad { 
+    background-color: #8f969c;
+    color: #fff;
+}
+
+.mood-anxious { 
+    background-color: #cd7948;
+    color: #fff;
+}
+
+.mood-angry {
+    background-color: #bb0f0f;
+    color: #fff;
+}
+
+.no-resize {
+    resize: none;    
+    overflow-y: auto; 
+}
+
+.diary-card {
+    border-left: 4px solid #66319e;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin: 0 20px;
+}
+
+.diary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.entry-content {
+    max-height: 150px;
+    overflow: hidden;
+    position: relative;
+}
+
+.entry-content.expanded {
+    max-height: none;
+}
+
+.fade-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(transparent, white);
+    pointer-events: none;
+}
+
+.bg-gradient-primary {
+    background-color: #9a62d6a6;
+}
+
+.bg-gradient-info {
+    background-color: #9a62d6a6;
+}
+
+.diary-journal-container {
+    min-height: 100vh;
+    background-color: #f8f9fa;
+}
+
+.empty-state {
+    background: white;
+    border-radius: 15px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.entry-form {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.diary-navigation {
+    background: white;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 0;
+}
+
+.mood-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.mood-option {
+    padding: 0.5rem 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mood-option:hover {
+    border-color: #667eea;
+    background: #f8f9ff;
+}
+
+.mood-option.selected {
+    border-color: #667eea;
+    background: #667eea;
+    color: white;
+}
+
+.character-count {
+    text-align: right;
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+
+.journal-filters {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #dee2e6;
+    background: white;
+    border-radius: 15px;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background: #f8f9fa;
+    border-color: #667eea;
+}
+
+.filter-btn.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.entry-actions {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.diary-card:hover .entry-actions {
+    opacity: 1;
+}
+
+.mood-distribution {
+    display: flex;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+.mood-bar {
+    transition: width 0.3s ease;
+}
+
+.mood-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.mood-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.mood-color-box {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+    .diary-header {
+        padding: 1.5rem 0;
+        text-align: center;
+    }
+    
+    .diary-card {
+        margin-bottom: 1rem;
+    }
+    
+    .entry-actions {
+        opacity: 1;
+    }
+    
+    .mood-selector {
+        justify-content: center;
+    }
+    
+    .filter-buttons {
+        justify-content: center;
+    }
+}
